@@ -45,7 +45,7 @@ jobs:
           mkdir -p site/api
           cp -r target/doc/. site/api/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: site
