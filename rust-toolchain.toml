@@ -1,0 +1,19 @@
+# Pin the toolchain a contributor's `cargo` invocation will use.
+# When this file is present, rustup auto-installs and switches to the named
+# channel for any cargo command run inside the repo.
+#
+# Why pin: same compiler version across contributors, CI, and dev container —
+# no "works on my 1.81 but not on your 1.85" surprises.
+#
+# Choices:
+#   - "stable"  — track the current stable release. Easiest day-to-day.
+#   - "1.85"    — pin to a specific release. Good for libraries with an MSRV.
+#
+# This template uses "stable" because we declare `rust-version = "1.85"` and
+# `edition = "2024"` in Cargo.toml — current stable comfortably satisfies both.
+# To pin a specific release instead, set `channel = "1.85"`.
+
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy", "rust-src", "rust-analyzer"]
+profile = "default"

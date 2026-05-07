@@ -1,0 +1,31 @@
+# clippy — Rust's lint engine (ships with rustup).
+#
+# The lint *selection* (which rules are warn / deny / allow) lives in
+# Cargo.toml under [lints.clippy] — that's what cargo applies on every build.
+# This file holds the *configurable thresholds* for individual lints that
+# accept tuning.
+#
+# Run on demand with:
+#   cargo clippy --all-targets --all-features -- -D warnings
+
+# clippy::cognitive_complexity — flag functions whose control-flow gets dense.
+cognitive-complexity-threshold = 25
+
+# clippy::too_many_arguments — flag functions with many parameters.
+too-many-arguments-threshold = 7
+
+# clippy::type_complexity — flag deeply nested generic types in function signatures.
+type-complexity-threshold = 250
+
+# clippy::cyclomatic_complexity — Rust no longer ships this as a default; if you
+# enable it in Cargo.toml, this threshold takes effect.
+# cyclomatic-complexity-threshold = 25
+
+# clippy::msrv — anchor MSRV-aware lints (e.g. `manual_strip` only fires on
+# code that *could* be rewritten using a stabilized API). Should match
+# `rust-version` in Cargo.toml.
+msrv = "1.85"
+
+# clippy::doc_markdown — names that look misspelled but are real terms.
+# Add domain-specific terms here so they don't fire false positives.
+doc-valid-idents = ["MyProject", "GitHub", "OAuth"]

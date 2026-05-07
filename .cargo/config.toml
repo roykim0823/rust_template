@@ -1,0 +1,19 @@
+# Cargo configuration — applies to commands run inside this repo only
+# (because of the `.cargo/config.toml` lookup rules).
+
+# Convenient `cargo <alias>` shortcuts.
+[alias]
+# `cargo lint` — what CI runs. -D warnings turns clippy warnings into errors.
+lint = "clippy --all-targets --all-features --workspace -- -D warnings"
+# `cargo lint-fix` — auto-fix what clippy can.
+lint-fix = "clippy --all-targets --all-features --workspace --fix --allow-dirty -- -D warnings"
+# `cargo coverage` — local coverage report (requires `cargo install cargo-llvm-cov`).
+coverage = "llvm-cov --workspace --html"
+# `cargo coverage-ci` — emits LCOV + cobertura XML for codecov upload.
+coverage-ci = "llvm-cov --workspace --lcov --output-path coverage.lcov"
+# `cargo bench-quick` — a quick (low-iteration) bench run for sanity.
+bench-quick = "bench -- --quick"
+
+# Release profile linker tuning (Apple/Linux only). Comment in if you ship binaries.
+# [target.'cfg(target_os = "linux")']
+# rustflags = ["-C", "link-arg=-fuse-ld=mold"]

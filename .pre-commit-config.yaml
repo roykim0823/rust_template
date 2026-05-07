@@ -1,0 +1,72 @@
+# Pre-commit hooks — https://pre-commit.com
+#
+# Install:
+#   uv tool install pre-commit                  # or: brew install pre-commit
+#   pre-commit install                           # registers .git/hooks/pre-commit
+#   pre-commit install --hook-type commit-msg    # for conventional-commit checks
+#
+# Run on demand:
+#   pre-commit run --all-files
+
+repos:
+  # ── Generic file hygiene ─────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=512"]
+      - id: check-case-conflict
+
+  # ── Rust: rustfmt + clippy via cargo ─────────────────────────────────────
+  # The official `pre-commit` hook framework calls cargo directly so the same
+  # rustfmt.toml / clippy.toml the IDE uses applies here too.
+  - repo: https://github.com/doublify/pre-commit-rust
+    rev: v1.0
+    hooks:
+      - id: fmt
+        args: ["--all"]
+      - id: clippy
+        args:
+          [
+            "--all-targets",
+            "--all-features",
+            "--workspace",
+            "--",
+            "-D",
+            "warnings",
+          ]
+
+  # ── Markdown / YAML / JSON formatting ────────────────────────────────────
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        types_or: [markdown, yaml, json]
+        exclude: |
+          (?x)^(
+            \.github/.*\.yml|
+            CHANGELOG\.md
+          )$
+
+  # ── Shell scripts ────────────────────────────────────────────────────────
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+
+  # ── Conventional Commits on commit message ───────────────────────────────
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.6.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: []

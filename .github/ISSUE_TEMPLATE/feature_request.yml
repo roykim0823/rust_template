@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement or new piece of tooling for the template.
+title: "[feature] "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Be concrete — what should the template do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This fits the template's goal of "modern, batteries-included Rust defaults".
+        - label: I'm willing to contribute a PR for this.

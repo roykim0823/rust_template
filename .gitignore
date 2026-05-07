@@ -1,0 +1,39 @@
+# Cargo build artefacts
+/target/
+Cargo.lock.bak
+
+# Note: Cargo.lock SHOULD be committed for binaries (so deployments are
+# reproducible) and SHOULD NOT for libraries published as crates (downstream
+# consumers resolve their own). This template defaults to "binary" — uncomment
+# the next line if you're shipping this as a library only.
+# Cargo.lock
+
+# IDE / editor
+.idea/
+.vscode/
+!.vscode/settings.json.example
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Coverage artefacts
+*.profraw
+*.profdata
+coverage.lcov
+coverage.xml
+tarpaulin-report.html
+
+# mdbook output
+/docs/book/
+
+# rustdoc output (if you `cargo doc` outside target/)
+/doc/
+
+# rust-analyzer
+rust-project.json
+
+# Cargo extensions / cache
+.cargo/.package-cache

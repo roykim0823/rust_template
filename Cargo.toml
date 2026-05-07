@@ -1,0 +1,90 @@
+[package]
+name = "myproject"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A Rust project template with modern tooling: clippy, rustfmt, proptest, criterion, mdbook."
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/your-org/myproject"
+homepage = "https://github.com/your-org/myproject"
+documentation = "https://docs.rs/myproject"
+keywords = ["template", "starter"]
+categories = ["development-tools"]
+# What ships in `cargo publish`. Whitelist beats blacklist — easier to audit.
+include = [
+    "/src",
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+]
+
+[lib]
+name = "myproject"
+path = "src/lib.rs"
+
+[[bin]]
+name = "myproject"
+path = "src/main.rs"
+
+###############################################################################
+# Runtime dependencies
+###############################################################################
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+
+###############################################################################
+# Test/bench-only dev dependencies — never end up in the published crate.
+###############################################################################
+[dev-dependencies]
+proptest = "1.5"
+criterion = { version = "0.5", features = ["html_reports"] }
+assert_cmd = "2.0"
+predicates = "3.1"
+
+###############################################################################
+# Criterion bench wiring — `harness = false` opts out of libtest so criterion
+# can install its own runner that supports the timing infrastructure.
+###############################################################################
+[[bench]]
+name = "factorial_bench"
+harness = false
+
+###############################################################################
+# Profile tweaks
+###############################################################################
+# Release profile defaults are already good. Enable LTO + thin codegen for
+# crates that ship a binary (commented out by default — uncomment for releases).
+# [profile.release]
+# lto = "thin"
+# codegen-units = 1
+# strip = true
+
+# A "dev" profile that's fast to compile but still catches overflow.
+[profile.dev]
+overflow-checks = true
+
+###############################################################################
+# Workspace lints — applied uniformly across this crate (and any future
+# workspace members). Promoting clippy::pedantic + clippy::nursery surfaces
+# many opinion-driven lints; relax via #[allow(...)] at the call site or in
+# this table when needed.
+###############################################################################
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+# Curated high-signal groups. See https://rust-lang.github.io/rust-clippy/ for rule docs.
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+# Selectively allow rules that fire often without much value.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
